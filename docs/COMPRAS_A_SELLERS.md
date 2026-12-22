@@ -1,5 +1,8 @@
 # Compras a sellers después de confirmar despacho
 
+> Estado de traspaso revisado el 2026-12-22. El bloqueo de calendario registrado durante la investigacion no es el estado final: el usuario resolvio permisos y se validaron OCN-35715 con descuento global 30% y CRN-42286. No ajustar calendario como solucion automatica. Automatizacion financiera integral sigue pendiente de fuentes HTTP/conciliacion; ver ENTRADAS_DESDE_OC.md y TRASPASO_PROYECTO.md.
+> Guia principal: [TRASPASO_PROYECTO.md](TRASPASO_PROYECTO.md). Indice: [INDICE_DOCUMENTACION.md](INDICE_DOCUMENTACION.md).
+
 Implementación iniciada el 2026-11-12 por solicitud del usuario. La compra será una O.C. al seller, por todas las unidades despachadas, con descuento parametrizable inicialmente 30%. Entrada desde O.C. implementada y probada el 2026-11-13 por Conecta JSON; ver `ENTRADAS_DESDE_OC.md`.
 
 ## Implementación

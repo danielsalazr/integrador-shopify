@@ -1,5 +1,8 @@
 # Inventario Shopify por grupo de bodegas — 2026-11-09
 
+> Estado de traspaso revisado el 2026-12-22. Estado comprobado del origen el 2026-12-22: grupo ECM (001 y 104), programacion habilitada cada 15 minutos y fuente QA separada. TOC es antecedente del piloto. UND publica sin conversion; MT sigue bloqueado. Revisar configuracion restaurada antes de activar otra copia.
+> Guia principal: [TRASPASO_PROYECTO.md](TRASPASO_PROYECTO.md). Indice: [INDICE_DOCUMENTACION.md](INDICE_DOCUMENTACION.md).
+
 ## Decisiones confirmadas
 
 Actualización 2026-11-13: grupo vigente **ECM**, con **001 y 104**. El usuario eligió inventario QA separado del histórico/catálogo. Fuente local de lectura `ERP_INVENTORY_BASE_URL=http://127.0.0.1:9003`, sin cambios al ERP existente; SOAP deshabilitado en esa instancia. Captura ECM validada con 5671 filas y ambas bodegas: 217 variantes listas, 53 MT bloqueadas. La programación previa quedó restaurada cada 15 minutos. Las capturas nuevas conservan la fuente y no pueden publicarse tras cambiarla. Ver `GESTION_DIRECTA_EKA.md`.

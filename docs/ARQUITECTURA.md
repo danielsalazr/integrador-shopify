@@ -1,5 +1,8 @@
 # Arquitectura técnica — base confirmada y extensiones propuestas
 
+> Estado de traspaso revisado el 2026-12-22. Arquitectura vigente: NestJS/Angular, PostgreSQL y Redis/BullMQ; TypeORM 1.1.4 en sellers/auditoria, pg en los otros modulos. Migraciones SQL 001-020 como unico ejecutor. Order-intake aporta receptor firmado y cola PostgreSQL con consulta paginada 5/10 min; webhook publico aun pendiente. Runtime sin SQL Server. Ver TRASPASO_PROYECTO.md y ORM_TYPEORM.md para fronteras, transacciones, pools y despliegue local.
+> Guia principal: [TRASPASO_PROYECTO.md](TRASPASO_PROYECTO.md). Indice: [INDICE_DOCUMENTACION.md](INDICE_DOCUMENTACION.md).
+
 ## Sistema
 Actualización 2026-11-13: `eka-orders` separa la atención propia (`in_house`) de la gestión seller. Creación QA en 104 identificada en notas y seguimiento periódico de solo lectura mediante Conecta `API_v2_Ventas_Pedidos`. Operación/Aurora ejecutan traslado, compromiso, remisión y factura. Inventario QA ECM (001+104) usa adaptador local 9003 separado por `ERP_INVENTORY_BASE_URL`; histórico/catálogo no cambian de fuente. Ver `GESTION_DIRECTA_EKA.md`.
 Actualización 2026-11-13: `siesa-outbound` incorpora compromiso XML QA por relay existente y remisión/factura Conecta QA. Cada paso tiene captura, bloqueo de envío único y auditoría. El endpoint encadenado concilia documentos por consultas HTTP reales de Aurora, sin duplicar remisiones/facturas existentes. Ver `SALIDA_Y_FACTURACION_SELLERS.md`.

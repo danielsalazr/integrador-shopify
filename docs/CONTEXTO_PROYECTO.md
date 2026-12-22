@@ -1,4 +1,8 @@
 # Contexto consolidado: ecommerce EKA, Shopify y Siesa
+
+> Estado de traspaso revisado el 2026-12-22. El estado de continuidad al 2026-12-22 esta consolidado en TRASPASO_PROYECTO.md. Ya existen recepcion automatica de pedidos de prueba cada cinco minutos, asignacion idempotente, pilotos financieros QA, gestion EKA y TypeORM en sellers. Las restricciones y cortes anteriores que siguen abajo son antecedentes, no una lista vigente de funciones ausentes.
+> Guia principal: [TRASPASO_PROYECTO.md](TRASPASO_PROYECTO.md). Indice: [INDICE_DOCUMENTACION.md](INDICE_DOCUMENTACION.md).
+
 **Fecha de corte:** 2026-11-09. Consolidado de esta conversación y antecedentes recuperados. No es copia literal de todos los chats.
 
 ## Objetivo confirmado (noviembre 2026)

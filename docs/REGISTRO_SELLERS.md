@@ -1,5 +1,8 @@
 # Registro de sellers y cliente Siesa — 2026-11-09
 
+> Estado de traspaso revisado el 2026-12-22. Desde 2026-12-22 SellerService usa entidades/repositorios/transacciones TypeORM para sellers y auditoria, manteniendo comportamiento y privacidad. La creacion de tablas sigue por migraciones SQL. Ver ORM_TYPEORM.md.
+> Guia principal: [TRASPASO_PROYECTO.md](TRASPASO_PROYECTO.md). Indice: [INDICE_DOCUMENTACION.md](INDICE_DOCUMENTACION.md).
+
 ## Decisión confirmada
 
 El cliente consultado por el histórico es el seller mayorista. Su NIT debe almacenarse en PostgreSQL del integrador al crear el seller o asociarse a un seller existente. El `itemId` corresponde al ítem Siesa de la referencia comprada en el pedido. No se configura un NIT único para todos los sellers ni se solicita al seller que lo envíe en cada consulta.

@@ -1,5 +1,15 @@
 # Portal EKA
 
+## Estado vigente para traspaso — 2026-12-22
+
+Ver [guía de traspaso](../../docs/TRASPASO_PROYECTO.md). El portal incluye operación real del piloto Shopify/QA a través de NestJS; las referencias a “sin conexión” o “solo ficticios” en los antecedentes no describen todos los módulos actuales. El navegador nunca recibe credenciales de Shopify/Siesa.
+
+Rutas añadidas al conjunto inicial: `/operations/shopify-orders` (recepción automática, pendientes y evaluación), `/operations/eka-orders` (gestión EKA), `/operations/purchases` (compras/entradas), `/operations/sellers` y `/operations/simulation`, además de catálogo e inventario. La lista completa está en `src/app/app.routes.ts`.
+
+Recepción e inventario programados funcionan en API aunque no haya una pestaña abierta. La alerta seller y los monitores del portal se actualizan por consultas periódicas. El grupo de inventario vigente es ECM y la actualización propia no representa inventario del seller.
+
+El traspaso debe conservar la BD y proporcionar cuentas por canal privado. `auth:bootstrap` crea usuarios locales ficticios; no recrea automáticamente cuentas reales como Bombay ni recupera contraseñas anteriores. El backend debe reiniciarse después de cambiar configuración o compilar cambios; Angular recarga cambios del portal durante desarrollo.
+
 Operación → Inventario (`/operations/inventory`) permite configurar grupo de bodegas, destino Shopify, captura, publicación UND y sincronización periódica. Muestra los bloqueos MT pendientes de conversión a rollos. Ver [INVENTARIO_POR_GRUPO_BODEGAS.md](../../docs/INVENTARIO_POR_GRUPO_BODEGAS.md).
 
 Operación → Catálogo Shopify permite carga unitaria o masiva (hasta 20 ítems), vista previa, selección, confirmación de borradores y resultados por ítem. Validado contra tienda de desarrollo real; instrucciones en [CARGA_CATALOGO_SHOPIFY.md](../../docs/CARGA_CATALOGO_SHOPIFY.md).

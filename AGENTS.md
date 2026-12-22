@@ -1,5 +1,8 @@
 # Instrucciones persistentes para Codex — Shopify ↔ Siesa EKA
 
+## Continuidad y traspaso (2026-12-22)
+Antes de continuar en otro usuario/equipo/sesion, leer `docs/TRASPASO_PROYECTO.md` y `docs/INDICE_DOCUMENTACION.md`. Alli esta el estado vigente, instalacion con/sin Docker, restauracion de datos y lista de pendientes; prevalece sobre descripciones de fases iniciales. No dar por transferidos archivos privados ni servicios ERP externos. Mantener separados los datos operativos y `eka_integrator_test`.
+
 ## Propósito
 Construir un integrador seguro, auditable e idempotente entre Shopify y Siesa Enterprise (EKA). Lee `docs/CONTEXTO_PROYECTO.md`, `docs/ARQUITECTURA.md` y `docs/DECISIONES_Y_PENDIENTES.md` antes de proponer cambios de arquitectura.
 

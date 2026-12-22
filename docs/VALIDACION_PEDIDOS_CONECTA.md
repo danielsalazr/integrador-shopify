@@ -1,5 +1,8 @@
 # Validación de creación de pedidos por Conecta
 
+> Estado de traspaso revisado el 2026-12-22. Estos resultados son evidencias historicas. Para el estado final de pedidos en 104 y flujo seller ver PEDIDOS_SIESA_QA.md, SALIDA_Y_FACTURACION_SELLERS.md y TRASPASO_PROYECTO.md. No reenviar pilotos ya existentes por seguir comandos antiguos.
+> Guia principal: [TRASPASO_PROYECTO.md](TRASPASO_PROYECTO.md). Indice: [INDICE_DOCUMENTACION.md](INDICE_DOCUMENTACION.md).
+
 Revisión del 2026-11-12 sobre el código existente y el ejemplo proporcionado por el usuario. Se inspeccionó el servicio sin modificarlo ni enviar pedidos a Siesa.
 
 ## Interfaces identificadas

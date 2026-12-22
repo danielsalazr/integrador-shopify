@@ -1,5 +1,8 @@
 # Decisión e implementación inicial de backend — 2026-11-05
 
+> Estado de traspaso revisado el 2026-12-22. La decision inicial de pg sin ORM fue ampliada a peticion del usuario el 2026-12-22: TypeORM 1.1.4 en sellers/auditoria; pg sigue en otros modulos. No se adopta Prisma ni sincronizacion automatica. Tambien se implementaron recepcion automatica y pilotos financieros QA posteriores al alcance inicial de este documento. Ver ORM_TYPEORM.md y TRASPASO_PROYECTO.md.
+> Guia principal: [TRASPASO_PROYECTO.md](TRASPASO_PROYECTO.md). Indice: [INDICE_DOCUMENTACION.md](INDICE_DOCUMENTACION.md).
+
 ## Decisión confirmada
 
 El usuario autorizó comenzar después de la propuesta concreta de NestJS + PostgreSQL + Redis/BullMQ. Se adopta ese stack para el integrador y el motor de ofertas, con Docker Compose para las dependencias locales. Angular permanece en el puerto 4210 y la app regional Shopify React Router sigue separada.

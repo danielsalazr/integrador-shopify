@@ -1,5 +1,20 @@
 # API local EKA
 
+## Estado vigente para traspaso — 2026-12-22
+
+Consultar [guía de traspaso](../../docs/TRASPASO_PROYECTO.md) e [índice](../../docs/INDICE_DOCUMENTACION.md) antes de utilizar los antecedentes de esta página. La API ya incluye recepción automática Shopify, ofertas, gestión EKA y pilotos financieros QA; no se limita a pedidos ficticios ingresados manualmente.
+
+- TypeORM 1.1.4 en sellers/auditoría, coexistiendo con `pg`; ver [ORM_TYPEORM.md](../../docs/ORM_TYPEORM.md). Sin `synchronize`, `dropSchema` ni migraciones automáticas del ORM.
+- 20 migraciones SQL 001–020 con historial `schema_migrations`. Crear primero la base PostgreSQL; después `npm run build` y `npm run db:migrate`. Una restauración conserva el historial: no ejecutar seeds para recuperar datos existentes.
+- Docker es opcional para ejecutar la API si PostgreSQL/Redis ya están instalados. `npm start` en esta carpeta inicia únicamente NestJS; `npm run dev` desde la raíz también prepara Docker y portal.
+- PostgreSQL Compose: 55432 por defecto, configurable en `.env` raíz con `POSTGRES_PORT`; origen en 15432. Las URLs `DATABASE_URL` y `TEST_DATABASE_URL` deben coincidir con el puerto elegido. Mantener la base de pruebas separada.
+- Grupo vigente ECM (001 + 104), fuente de inventario QA separada, pedido comercial en 104. Históricos completos siguen siendo importados; MT continúa bloqueado.
+- `GET /api/operations/order-intake`, `POST /settings` y `POST /rescan` bajo ese prefijo permiten seguimiento/configuración de recepción. Requieren operación/sesión y CSRF para escrituras.
+- `POST /api/webhooks/shopify/orders-paid` usa firma Shopify y cuerpo original, no sesión del portal. La suscripción pública sigue pendiente; la consulta de respaldo no depende de ella.
+- Se guardan fotos, usuarios, históricos y documentos conciliados en PostgreSQL: trasladar solo código/migraciones no conserva la operación. Credenciales y respaldos se entregan por canal privado.
+
+Los apartados siguientes conservan la preparación y contratos de etapas anteriores. Para restricciones actuales y flujo financiero consultar los documentos especializados del índice.
+
 Inventario por grupo configurable: módulo `inventory`, migraciones 008–010 y programación persistente. Piloto TOC → Shop location, UND sincronizado y MT bloqueado hasta definir metros por rollo. Ver [INVENTARIO_POR_GRUPO_BODEGAS.md](../../docs/INVENTARIO_POR_GRUPO_BODEGAS.md).
 
 Registro de sellers: migración `004_seller_customer_identity.sql`, API protegida de operación y NIT persistido por mayorista. El histórico toma esa identidad desde la BD. Ver [REGISTRO_SELLERS.md](../../docs/REGISTRO_SELLERS.md).

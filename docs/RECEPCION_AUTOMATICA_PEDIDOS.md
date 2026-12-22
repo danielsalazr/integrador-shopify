@@ -1,5 +1,8 @@
 # Recepción automática de pedidos Shopify
 
+> Estado de traspaso revisado el 2026-12-22. Configuracion del origen comprobada el 2026-12-22: recepcion habilitada cada cinco minutos y ultimo recorrido sin error. No se conecto una suscripcion webhook real: siguen pendientes secreto y HTTPS. Una instalacion nueva empieza pausada; una restauracion conserva las programaciones y el usuario procesador debe seguir habilitado. Ver TRASPASO_PROYECTO.md.
+> Guia principal: [TRASPASO_PROYECTO.md](TRASPASO_PROYECTO.md). Indice: [INDICE_DOCUMENTACION.md](INDICE_DOCUMENTACION.md).
+
 Implementado el 2026-11-23 en NestJS y Angular. Alcance del piloto: una tienda de desarrollo y pedidos **de prueba, pagados, no cancelados y sin preparar**. No activa ventas reales ni ejecuta escrituras financieras en Siesa.
 
 ## Funcionamiento

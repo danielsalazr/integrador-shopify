@@ -1,5 +1,8 @@
 # Laboratorio SQL Siesa — decisión y validación del 2026-11-09
 
+> Estado de traspaso revisado el 2026-12-22. El laboratorio sigue aislado y no forma parte del runtime. Para trasladar proyecto, sus archivos privados y configuracion VPN requieren entrega separada y segura. No copiar credenciales SQL al integrador ni a Markdown; ver TRASPASO_PROYECTO.md.
+> Guia principal: [TRASPASO_PROYECTO.md](TRASPASO_PROYECTO.md). Indice: [INDICE_DOCUMENTACION.md](INDICE_DOCUMENTACION.md).
+
 ## Conexión de pruebas confirmada el 2026-11-12
 
 El usuario facilitó una conexión a Siesa QA, independiente de la conexión histórica del ERP. Configuración privada en `tools/siesa-query-lab/.private/qa-connection.yml`. Requiere VPN corporativa activa. Ante fallos de conectividad al usar ese destino, consultar al usuario si la VPN está activa.

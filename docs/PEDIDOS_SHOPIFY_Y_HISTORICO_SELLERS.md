@@ -1,5 +1,8 @@
 # Pedidos Shopify e histórico consolidado de sellers — 2026-11-09
 
+> Estado de traspaso revisado el 2026-12-22. La consulta/evaluacion manual descrita abajo se amplio con recepcion automatica, recuperacion paginada, ofertas y asignacion. Ver RECEPCION_AUTOMATICA_PEDIDOS.md. El historico completo sigue importado por operacion; su refresco HTTP automatico permanece pendiente.
+> Guia principal: [TRASPASO_PROYECTO.md](TRASPASO_PROYECTO.md). Indice: [INDICE_DOCUMENTACION.md](INDICE_DOCUMENTACION.md).
+
 ## Alcance implementado
 
 Operación → **Pedidos Shopify**, `/operations/shopify-orders` en el portal 4210. Consulta pedidos de prueba de la tienda configurada, captura sus líneas y contrasta todas sus referencias con la última muestra consolidada importada de cada seller. No crea ofertas, asignaciones, despachos, cobros ni documentos Siesa.

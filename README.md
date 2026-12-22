@@ -4,6 +4,16 @@ Plataforma para integrar Shopify con Siesa mediante Conecta y gestionar entregas
 
 ## Estado actual
 
+**Corte de traspaso: 2026-12-22.** Empezar por [TRASPASO_PROYECTO.md](docs/TRASPASO_PROYECTO.md) y el [índice documental](docs/INDICE_DOCUMENTACION.md). Incluyen instalación nueva, respaldo/restauración, configuración privada, reglas de negocio y pendientes. Las descripciones de fases iniciales conservadas abajo son antecedentes; para el estado vigente usar este resumen y el traspaso.
+
+- Recepción automática de pedidos Shopify de prueba, paginada, con respaldo cada cinco minutos configurable a diez; ofertas exclusivas y asignación idempotente activas. Webhook implementado y probado, pendiente de suscripción real/secreto/HTTPS.
+- Flujos de compra, entrada, compromiso, remisión y factura validados en Siesa QA; distinguir esos pilotos y endpoints manuales de la automatización completa aún pendiente. Gestión EKA separada del flujo seller, con panel y seguimiento.
+- TypeORM 1.1.4 incorporado en sellers/auditoría. Otros módulos siguen con `pg`. Las 20 migraciones SQL siguen siendo el único ejecutor del esquema; sincronización automática ORM desactivada.
+- El puerto PostgreSQL de Compose es configurable por `POSTGRES_PORT` en `.env` raíz. Predeterminado 55432; el origen utiliza 15432 tras reserva de Windows. Ajustar ambas URLs de `apps/api/.env` al mismo puerto.
+- Ejecución sin Docker posible con PostgreSQL/Redis locales y arranque manual de cada aplicación. El comando raíz todavía inicia Docker; no existe aún `dev:local`.
+
+### Antecedentes de la primera fase (no describen todas las funciones actuales)
+
 Pedidos Shopify: consulta de pruebas, capturas y comparación de todas sus referencias contra históricos consolidados por seller, con evidencia y sin activar asignaciones. Validado el pedido #1001 con el histórico de Cacharrería Bombay. Ver [PEDIDOS_SHOPIFY_Y_HISTORICO_SELLERS.md](docs/PEDIDOS_SHOPIFY_Y_HISTORICO_SELLERS.md).
 
 Inventario propio: sincronización cada 15 minutos de UND desde el grupo ECM (001 y 104) en QA hacia Shop location en Shopify de desarrollo. Existencia menos comprometido; referencias ausentes del reporte completo equivalen a cero. MT se venderá por rollo y permanece bloqueado hasta definir la conversión. Ver [INVENTARIO_POR_GRUPO_BODEGAS.md](docs/INVENTARIO_POR_GRUPO_BODEGAS.md).
