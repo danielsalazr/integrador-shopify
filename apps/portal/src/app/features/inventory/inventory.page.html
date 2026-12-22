@@ -1,0 +1,34 @@
+<div class="page-heading"><div><p class="eyebrow">OPERACIÓN EKA</p><h1>Inventario Shopify</h1><p class="subtitle">Sincroniza el inventario propio desde un grupo de bodegas Siesa.</p></div></div>
+<p class="notice">Grupo de bodegas, bodega y lista de precios son conceptos independientes. Iniciamos con TOC; su consulta incluye actualmente la bodega 001. La lista de precios 001 no interviene en este proceso.</p>
+@if(error()){<p class="connection-message" role="alert">{{error()}}</p>}
+@if(message()){<p class="feedback" role="status">{{message()}}</p>}
+@if(busy()){<p role="status">Consultando o procesando inventario…</p>}
+@if(overview();as value){
+<div class="catalog-grid">
+<section class="panel"><h2>Origen y destino</h2><p>{{value.domain}}</p><form [formGroup]="form" (ngSubmit)="save()"><fieldset [disabled]="busy()">
+  <label for="inventory-group">Grupo de bodegas Siesa</label><input id="inventory-group" formControlName="warehouseGroup" maxlength="20" />
+  <button class="secondary-button" type="button" (click)="loadLocations()">Consultar ubicaciones Shopify</button>
+  <label for="inventory-location">Ubicación Shopify de destino</label><select id="inventory-location" formControlName="locationId"><option value="">Pendiente de seleccionar</option>@for(location of locations();track location.id){<option [value]="location.id">{{location.name}}</option>}@if(value.settings.location_id && !locations().length){<option [value]="value.settings.location_id">{{value.settings.location_id}}</option>}</select>
+  <label for="inventory-rule">Cantidad vendible</label><select id="inventory-rule" formControlName="quantityRule"><option value="pending">Pendiente de configurar</option><option value="stock_minus_committed">Existencia menos comprometido</option></select>
+  <p class="card-note">Regla confirmada: existencia menos comprometido, sin descontar pendiente por salir. Los saldos negativos se proponen como cero; las cantidades fraccionarias requieren definir conversión.</p>
+  <label><input type="checkbox" formControlName="undConfirmed" /> Confirmo UND = una unidad vendida en Shopify.</label>
+  <p class="notice">MT se vende por rollo. Su inventario queda bloqueado hasta definir cuántos metros contiene cada rollo; no se publica como metros ni se asume una conversión.</p>
+  <label><input type="checkbox" formControlName="missingAsZero" /> El reporte completo de este grupo omite los saldos cero: publicar cero para referencias UND ausentes.</label>
+  <label for="inventory-interval">Frecuencia en minutos</label><input id="inventory-interval" type="number" min="5" max="1440" formControlName="intervalMinutes" />
+  <label><input type="checkbox" formControlName="enabled" /> Activar sincronización periódica en la tienda de desarrollo</label>
+  <button type="submit" class="primary-button" [disabled]="form.invalid">Guardar configuración</button>
+</fieldset></form></section>
+<section class="panel"><h2>Control de sincronización</h2><p>Grupo guardado: <strong>{{value.settings.warehouse_group}}</strong></p><p>{{value.settings.enabled?'Automatización activada':'Automatización desactivada'}} · Cada {{value.settings.interval_minutes}} minutos</p>@if(value.settings.enabled){<p>Próxima captura: {{value.settings.next_run_at|date:'medium':'-0500':'es-CO'}}</p>}
+<p class="card-note">Una consulta completa del grupo por ciclo. Solo se actualizan variantes UND ya vinculadas. Con la regla confirmada del reporte TOC, las referencias UND ausentes se publican en cero. MT permanece pendiente de conversión a rollos.</p><p class="card-note">La captura vence a los cinco minutos. Si Shopify cambia desde su lectura, se detiene ese ajuste. Los resultados ambiguos requieren conciliación por lectura.</p>
+<button class="primary-button" (click)="preview()" [disabled]="busy() || form.dirty">Consultar y preparar vista previa</button>@if(form.dirty){<p>Guarda los cambios antes de consultar.</p>}</section>
+</div>
+}
+@if(run();as value){
+<section class="panel result"><h2>Captura de inventario</h2><p><strong>{{status(value.state)}}</strong> · Grupo {{value.settings.warehouse_group}} · Bodegas {{value.warehouses.join(', ')}}</p><p>{{value.source_rows}} registros del origen · {{value.entries.length}} variantes vinculadas · {{value.captured_at|date:'medium':'-0500':'es-CO'}}</p><p>{{ready()}} listas · {{blocked()}} bloqueadas</p>@if(value.message){<p>{{value.message}}</p>}
+<button class="secondary-button" (click)="open(value.id)" [disabled]="busy()">Consultar estado</button>
+@if(value.state==='preview' && ready()>0){@if(confirming()){<div class="notice"><p>Se actualizarán {{ready()}} referencias en {{overview()?.domain}}, ubicación {{value.settings.location_id}}. Las referencias bloqueadas conservarán su cantidad actual.</p><button class="primary-button" (click)="execute()" [disabled]="busy()">Confirmar publicación de inventario</button><button class="secondary-button" (click)="confirming.set(false)">Volver</button></div>}@else{<button class="primary-button" (click)="confirming.set(true)" [disabled]="busy() || form.dirty">Publicar referencias listas</button>}}
+@if(value.state==='uncertain'){<button class="secondary-button" (click)="reconcile()" [disabled]="busy()">Conciliar con Shopify</button>}
+<div class="table-wrap"><table><thead><tr><th>SKU / ítem</th><th>Color / unidad</th><th>Bodega: existencia / comprometida / pendiente</th><th>Shopify al capturar</th><th>Disponible propuesto</th><th>Resultado</th></tr></thead><tbody>@for(entry of value.entries;track entry.id){<tr><td>{{entry.mapping.sku}}<br />Ítem {{entry.mapping.itemId}}</td><td>{{entry.mapping.extension2Code}} / {{entry.mapping.unitCode}}</td><td>@for(source of entry.source;track $index){<div>{{source.warehouse}}: {{source.stock}} / {{source.committed}} / {{source.outstanding}}</div>}</td><td>{{entry.expected??'Sin verificar'}}</td><td>{{entry.desired??'Pendiente'}}</td><td>{{status(entry.state)}}<br />{{entry.message}}</td></tr>}</tbody></table></div>
+</section>
+}
+<section class="panel result"><h2>Capturas recientes</h2><button class="secondary-button" (click)="refresh()" [disabled]="busy()">Actualizar lista</button><ul>@for(value of overview()?.runs??[];track value.id){<li><button class="text-link" (click)="open(value.id)" [disabled]="busy()">{{value.captured_at|date:'medium':'-0500':'es-CO'}} · {{value.settings.warehouse_group}} · {{status(value.state)}}</button></li>}</ul></section>

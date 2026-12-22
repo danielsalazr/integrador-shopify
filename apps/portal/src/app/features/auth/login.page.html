@@ -1,0 +1,50 @@
+<main class="login-layout" id="main-content" tabindex="-1">
+  <section class="login-story">
+    <img src="brand/eka-logo.png" alt="EKA" width="170" height="82" /><span class="eyebrow"
+      >RED DE ENTREGAS</span
+    >
+    <div>
+      <h1>Conectamos oportunidades.<br />Entregamos juntos.</h1>
+      <p>Un espacio para revisar tus oportunidades, organizar pedidos y acompañar cada entrega.</p>
+    </div>
+    <small>EKA · Plataforma de integración y entregas</small>
+  </section>
+  <section class="login-panel" aria-labelledby="login-title">
+    <div class="login-form">
+      <p class="eyebrow">BIENVENIDO A EKA</p>
+      <h2 id="login-title">Ingresa a tu cuenta</h2>
+      <p class="subtitle">Accede con el correo y la contraseña de tu cuenta.</p>
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <label for="email">Correo electrónico</label
+        ><input
+          id="email"
+          type="email"
+          autocomplete="username"
+          formControlName="email"
+          maxlength="254"
+          [attr.aria-invalid]="form.controls.email.touched && form.controls.email.invalid"
+        />
+        @if (form.controls.email.touched && form.controls.email.invalid) {
+          <p class="field-error">Ingresa un correo válido.</p>
+        }
+        <label for="password">Contraseña</label
+        ><input
+          id="password"
+          type="password"
+          autocomplete="current-password"
+          formControlName="password"
+          maxlength="128"
+          [attr.aria-invalid]="form.controls.password.touched && form.controls.password.invalid"
+        />
+        @if (auth.error()) {
+          <p class="field-error" role="alert">{{ auth.error() }}</p>
+        }
+        <button class="primary-button" type="submit" [disabled]="auth.busy()">
+          {{ auth.busy() ? 'Ingresando…' : 'Iniciar sesión' }}<span aria-hidden="true">→</span>
+        </button>
+      </form>
+      <p class="login-help">¿Necesitas acceso? Solicita una cuenta al equipo de operación.</p>
+      <span class="pilot-note">Piloto local · Datos de pedidos ficticios</span>
+    </div>
+  </section>
+</main>

@@ -1,0 +1,38 @@
+<div class="page-heading"><div><p class="eyebrow">OPERACIÓN EKA</p><h1>Simular candidatura</h1><p class="subtitle">Compara las referencias de un pedido con las compras de un seller.</p></div></div>
+<p class="notice">Escenario provisional de seis meses. Esta simulación guarda evidencia; no genera ofertas ni cambia la asignación del pedido.</p>
+@if (error()) { <p class="connection-message" role="alert">{{ error() }}</p> }
+@if (message()) { <p class="feedback" role="status">{{ message() }}</p> }
+@if (busy()) { <p role="status">Procesando…</p> }
+<div class="simulation-grid">
+  <section class="panel"><h2>1. Equivalencias de referencias</h2><p class="card-note">Para esta tienda, registra el SKU exacto y los códigos Siesa. Una extensión vacía significa sin extensión.</p>
+    <form [formGroup]="mapping" (ngSubmit)="saveMapping()"><fieldset [disabled]="busy()">
+      <label for="mapping-sku">SKU Shopify</label><input id="mapping-sku" formControlName="sku" maxlength="100" />
+      <label for="mapping-item">ID del ítem Siesa</label><input id="mapping-item" formControlName="itemId" type="number" min="1" step="1" />
+      <label for="mapping-ext1">Código extensión 1</label><input id="mapping-ext1" formControlName="extension1Code" maxlength="60" />
+      <label for="mapping-ext2">Código extensión 2</label><input id="mapping-ext2" formControlName="extension2Code" maxlength="60" />
+      <label for="mapping-unit">Unidad Siesa (opcional)</label><input id="mapping-unit" formControlName="unitCode" maxlength="20" />
+      <button class="primary-button" type="submit" [disabled]="mapping.invalid">Guardar equivalencia</button>
+    </fieldset></form>
+    <details><summary>{{ overview().mappings.length }} equivalencias registradas</summary><ul>@for (row of overview().mappings; track row.id) { <li>{{ row.sku }} → {{ row.itemId }} / {{ row.extension1Code || '∅' }} / {{ row.extension2Code || '∅' }}</li> }</ul></details>
+  </section>
+  <section class="panel"><h2>2. Pedido, seller e histórico</h2>
+    <form [formGroup]="evaluation" (ngSubmit)="evaluate()"><fieldset [disabled]="busy()">
+      <label for="simulation-order">Pedido</label><select id="simulation-order" formControlName="orderId"><option value="">Seleccionar pedido</option>@for (row of overview().orders; track row.id) { <option [value]="row.id">{{ row.number }}</option> }</select>
+      <label for="simulation-seller">Seller</label><select id="simulation-seller" formControlName="sellerId"><option value="">Seleccionar seller</option>@for (row of sellers(); track row.id) { <option [value]="row.id">{{ row.name }}</option> }</select>
+      <label for="simulation-history">Muestra del histórico</label><select id="simulation-history" formControlName="historyId"><option value="">Última muestra importada</option>@for (row of histories(); track row.id) { <option [value]="row.id">{{ row.capturedAt | date:'short':'-0500':'es-CO' }} · {{ row.variantCount }} variantes</option> }</select>
+      <p class="card-note">Carga el JSON de purchase-history generado por el laboratorio actualizado. Se verifica que corresponda al NIT guardado del seller.</p>
+      <label for="simulation-file">JSON del histórico</label><input id="simulation-file" type="file" accept="application/json,.json" (change)="selectFile($event)" />
+      <button class="secondary-button" type="button" (click)="importHistory()" [disabled]="!selectedSeller() || !fileName()">Importar histórico</button>
+      <button class="primary-button" type="submit" [disabled]="evaluation.invalid">Simular pedido</button>
+    </fieldset></form>
+  </section>
+</div>
+@if (result(); as value) {
+  <section class="panel result" role="status"><h2>{{ outcome(value.outcome) }}</h2><p>{{ value.order.number }} · {{ value.seller.name }}</p>
+    <ul class="notice">@for (warning of value.warnings; track warning) { <li>{{ warning }}</li> }</ul>
+    <div class="table-wrap"><table><thead><tr><th>SKU</th><th>Cantidad pedida</th><th>Ítem / extensiones</th><th>Resultado</th></tr></thead><tbody>@for (line of value.lines; track $index) { <tr><td>{{ line.sku }}</td><td>{{ line.quantity }}</td><td>{{ line.mapping ? line.mapping.itemId + ' / ' + (line.mapping.extension1Code || '∅') + ' / ' + (line.mapping.extension2Code || '∅') : 'Pendiente' }}</td><td>{{ lineStatus(line.status) }}</td></tr> }</tbody></table></div>
+    @if (value.history) { <p class="card-note">Histórico capturado: {{ value.history.capturedAt | date:'medium':'-0500':'es-CO' }} · {{ value.history.variantCount }} variantes. Compañía {{ value.scope.company }}, centro {{ value.scope.operationCenter }}, {{ value.scope.months }} meses.</p><details><summary>Evidencia utilizada</summary><p>Archivo SHA-256: {{ value.history.sourceHash }}</p><p>Muestra: {{ value.history.id }}</p></details> }
+    <p class="card-note">Simulación guardada: {{ value.id }} · {{ value.createdAt | date:'medium':'-0500':'es-CO' }}</p>
+  </section>
+}
+<section class="panel result"><h2>Simulaciones recientes</h2><button class="secondary-button" (click)="refresh()" [disabled]="busy()">Actualizar</button><ul>@for (row of overview().evaluations; track row.id) { <li><button class="text-link" (click)="open(row.id)" [disabled]="busy()">{{ row.orderNumber }} · {{ row.sellerName }} · {{ outcome(row.outcome) }}</button></li> }</ul></section>

@@ -1,0 +1,45 @@
+{
+  "name": "eka-api",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "npm@11.6.2",
+  "engines": {
+    "node": "^22.12.0 || ^24.0.0",
+    "npm": ">=11.6.2 <12"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node --env-file=.env dist/src/main.js",
+    "db:migrate": "node --env-file=.env dist/src/database/migrate.js",
+    "demo:seed": "node --env-file=.env dist/src/database/seed.js",
+    "auth:bootstrap": "node --env-file=.env dist/src/database/bootstrap-auth.js",
+    "test:spring-compat": "npm run build && node scripts/check-spring-compat.cjs",
+    "test": "npm run build && node --test dist/test/dispatch.policy.test.js dist/test/dispatch.http.test.js dist/test/auth.crypto.test.js dist/test/shipment.policy.test.js dist/test/shipment.http.test.js dist/test/erp-history.client.test.js dist/test/simulation.policy.test.js dist/test/catalog.policy.test.js dist/test/catalog.identity.test.js dist/test/inventory.policy.test.js dist/test/order-review.test.js dist/test/siesa-orders.test.js dist/test/purchases.test.js dist/test/purchase-receipts.test.js dist/test/siesa-outbound.test.js dist/test/eka-orders.test.js dist/test/order-intake.test.js",
+    "test:integration": "npm run build && node --env-file=.env --test --test-concurrency=1 dist/integration/dispatch.test.js dist/integration/auth.test.js dist/integration/shipment.test.js dist/integration/seller.test.js dist/integration/simulation.test.js dist/integration/catalog.test.js dist/integration/inventory.test.js dist/integration/order-review.test.js dist/integration/siesa-orders.test.js dist/integration/purchases.test.js dist/integration/purchase-receipts.test.js dist/integration/siesa-outbound.test.js dist/integration/eka-orders.test.js dist/integration/order-intake.test.js",
+    "check:erp-history": "npm run build && node --env-file=.env scripts/check-erp-history.cjs"
+  },
+  "dependencies": {
+    "@nestjs/common": "^12.3.3",
+    "@nestjs/core": "^12.3.3",
+    "@nestjs/platform-express": "^12.3.3",
+    "bcryptjs": "^3.0.3",
+    "bullmq": "^6.7.0",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.2",
+    "ioredis": "^5.11.1",
+    "multer": "^2.5.0",
+    "pg": "^8.23.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "sharp": "^0.35.5",
+    "typeorm": "1.1.4"
+  },
+  "devDependencies": {
+    "@nestjs/testing": "^12.3.3",
+    "@types/express": "^5.0.0",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.15.0",
+    "typescript": "~5.9.3"
+  }
+}

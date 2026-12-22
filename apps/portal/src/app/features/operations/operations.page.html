@@ -1,0 +1,88 @@
+<div class="page-heading">
+  <div>
+    <p class="eyebrow">OPERACIÓN EKA</p>
+    <h1>Cada pedido, a la vista</h1>
+    <p class="subtitle">Supervisa oportunidades, pedidos asignados y atención propia.</p>
+  </div>
+  <span class="tag">Vista global · Demo</span>
+</div>
+<section class="metrics" aria-label="Resumen global">
+  <div class="metric">
+    <span>En búsqueda de seller</span><strong>{{ waiting() }}</strong
+    ><small>Incluye ofertas pendientes de renovación</small>
+  </div>
+  <div class="metric">
+    <span>Por despachar · sellers</span><strong>{{ pending() }}</strong
+    ><small>Aceptados, pendientes de despacho</small>
+  </div>
+  <div class="metric">
+    <span>Pedidos de EKA</span><strong>{{ inHouse() }}</strong
+    ><small><a routerLink="/operations/eka-orders">Gestionar y consultar avance en Siesa</a></small>
+  </div>
+</section>
+<div class="section-heading">
+  <h2>Todos los pedidos</h2>
+  <span>{{ store.orders().length }} registros ficticios</span>
+</div>
+<div class="table-container">
+  <table>
+    <caption class="sr-only">
+      Estado global de los pedidos de demostración
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">Pedido</th>
+        <th scope="col">Destino</th>
+        <th scope="col">Responsable / candidato</th>
+        <th scope="col">Estado</th>
+        <th scope="col">Valor</th>
+        <th scope="col">Despacho</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (order of store.orders(); track order.id) {
+        <tr>
+          <th scope="row">{{ order.number }}</th>
+          <td>{{ order.city }}</td>
+          <td>
+            {{
+              order.status === 'in_house' ? 'EKA · Despacho propio' : (order.sellerName ?? 'Sin candidato disponible')
+            }}
+          </td>
+          <td>
+            <span class="badge" [class.offered]="order.status === 'offered'">{{
+              store.label(order)
+            }}</span>
+          </td>
+          <td>{{ order.totalCop | currency: 'COP' : 'symbol-narrow' : '1.0-0' : 'es-CO' }}</td>
+          <td>
+            <a class="text-link" [routerLink]="order.status === 'in_house' ? ['/operations/eka-orders'] : ['/operations/orders', order.id]">{{
+              order.status === 'in_house' ? 'Ver seguimiento EKA' :
+              order.shipmentStatus === 'confirmed'
+                ? 'Ver evidencias'
+                : order.shipmentStatus === 'draft'
+                  ? 'Revisar borrador'
+                  : 'Ver detalle'
+            }}</a
+            ><small class="tracking-caption"
+              >{{ order.tracking ?? 'Sin guía registrada'
+              }}{{ order.hasShipmentPhoto ? ' · Con foto' : '' }}</small
+            >
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+<div class="info-panel">
+  <strong>Seguimiento de la asignación</strong>
+  <p>
+    Cada pedido se ofrece a un único seller por turno. La búsqueda tiene un límite de 2 horas;
+    después, EKA asume su atención.
+  </p>
+  <p>
+    Los sellers registran sus despachos y operación consulta la relación, guía y fotografía. Los
+    pedidos son ficticios; comisiones, conexiones externas y confirmación de entrega final siguen
+    pendientes.
+  </p>
+</div>

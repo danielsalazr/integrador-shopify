@@ -1,0 +1,84 @@
+<a class="skip-link" href="#main-content">Ir al contenido</a>
+@if (auth.user(); as user) {
+  <div class="workspace">
+    <aside class="sidebar">
+      <a class="brand" [routerLink]="auth.home()" aria-label="EKA, inicio"
+        ><img class="brand-logo" src="brand/eka-logo.png" alt="EKA" width="136" height="66" /><span
+          class="brand-caption"
+          >RED DE ENTREGAS</span
+        ></a
+      >
+      @if (user.role === 'seller') {
+        <p class="nav-caption">PORTAL SELLER</p>
+        <nav aria-label="Portal seller">
+          <a routerLink="/seller/opportunities" routerLinkActive="active"
+            ><span aria-hidden="true">◉</span> Oportunidades</a
+          >
+          <a routerLink="/seller/orders" routerLinkActive="active"
+            ><span aria-hidden="true">▤</span> Mis pedidos</a
+          >
+          <a routerLink="/seller/history" routerLinkActive="active"
+            ><span aria-hidden="true">◷</span> Histórico</a
+          >
+        </nav>
+      }
+      @if (user.role === 'operations') {
+        <p class="nav-caption">OPERACIÓN EKA</p>
+        <nav aria-label="Operación">
+          <a routerLink="/operations/catalog" routerLinkActive="active"><span aria-hidden="true">▦</span> Catálogo Shopify</a>
+          <a routerLink="/operations/inventory" routerLinkActive="active"><span aria-hidden="true">▤</span> Inventario</a>
+          <a routerLink="/operations/shopify-orders" routerLinkActive="active"><span aria-hidden="true">▣</span> Pedidos Shopify</a>
+          <a routerLink="/operations/purchases" routerLinkActive="active">Compras a sellers</a>
+          <a routerLink="/operations/eka-orders" routerLinkActive="active">Pedidos de EKA</a>
+          <a routerLink="/operations/simulation" routerLinkActive="active"><span aria-hidden="true">▤</span> Simulación</a>
+          <a routerLink="/operations/sellers" routerLinkActive="active"
+            ><span aria-hidden="true">◉</span> Sellers</a>
+          <a routerLink="/operations/orders" routerLinkActive="active"
+            ><span aria-hidden="true">▦</span> Vista global</a
+          >
+        </nav>
+      }
+      <div class="sidebar-note">
+        <span class="status-dot"></span> Entorno de desarrollo
+        <p>Pedidos de prueba e integraciones en validación.</p>
+      </div>
+    </aside>
+    <div class="main-column">
+      <header class="topbar">
+        <span>Comercio conectado / Entregas</span
+        ><span class="profile"
+          ><span class="avatar">{{ user.displayName.slice(0, 2).toUpperCase() }}</span>
+          {{ user.displayName }}
+          <button class="logout-button" (click)="logout()" [disabled]="auth.busy()">
+            Cerrar sesión
+          </button></span
+        >
+      </header>
+      <div class="demo-banner">
+        Piloto local · Verifica el destino y los datos antes de ejecutar integraciones.
+      </div>
+      <main id="main-content" tabindex="-1">
+        @if (auth.error()) {
+          <p class="connection-message" role="alert">{{ auth.error() }}</p>
+        }
+        @if (store.error()) {
+          <div class="connection-message" role="alert">
+            <p>{{ store.error() }}</p>
+            <button class="secondary-button" (click)="store.refresh()" [disabled]="store.loading()">
+              Volver a consultar
+            </button>
+          </div>
+        }
+        @if (store.loading()) {
+          <p class="loading-message" role="status">Actualizando pedidos…</p>
+        }
+        <router-outlet />
+      </main>
+      <footer>
+        EKA · Plataforma de integración y entregas <span>Primera versión del portal</span>
+      </footer>
+    </div>
+  </div>
+} @else {
+  <router-outlet />
+}

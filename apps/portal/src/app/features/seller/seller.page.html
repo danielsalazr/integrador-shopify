@@ -1,0 +1,164 @@
+<div class="page-heading">
+  <div>
+    <p class="eyebrow">TU CENTRO DE ENTREGAS</p>
+    <h1>{{ title }}</h1>
+    <p class="subtitle">{{ description }}</p>
+  </div>
+  <span class="tag">{{ auth.user()?.sellerName }}</span>
+</div>
+@if (view === 'opportunities') {
+  <section class="opportunity-hero" aria-labelledby="alert-title">
+    @if (store.offers().length) {
+      <a
+        class="alert-orb"
+        href="#opportunity-list"
+        [attr.aria-label]="'Revisar ' + store.offers().length + ' pedidos disponibles'"
+        ><strong>{{ store.offers().length }}</strong
+        ><span>POR REVISAR</span></a
+      >
+    } @else {
+      <div class="quiet-orb" aria-hidden="true">✓</div>
+    }
+    <div>
+      <span class="eyebrow">OPORTUNIDADES DISPONIBLES</span>
+      <h2 id="alert-title">
+        {{
+          store.loading() && !store.offers().length
+            ? 'Consultando oportunidades…'
+            : store.error()
+              ? 'Revisa la conexión del portal'
+              : store.offers().length
+                ? 'Hay pedidos esperando por ti'
+                : 'Estás al día'
+        }}
+      </h2>
+      <p>Revisa tu inventario antes de aceptar. Cada pedido tiene su propio plazo de respuesta.</p>
+      <a class="text-link" href="#opportunity-list">{{
+        store.offers().length ? 'Revisar oportunidades ↓' : 'Ver estado ↓'
+      }}</a>
+    </div>
+    <div class="hero-rule"><strong>20 min</strong><span>para aceptar cada oferta</span></div>
+  </section>
+}
+<section class="metrics" aria-label="Resumen del seller">
+  <div class="metric">
+    <span>Oportunidades vigentes</span><strong>{{ store.offers().length }}</strong
+    ><small>Pendientes de tu aceptación</small>
+  </div>
+  <div class="metric">
+    <span>Pedidos por despachar</span><strong>{{ store.assigned().length }}</strong
+    ><small>Aceptados por tu negocio</small>
+  </div>
+  <div class="metric">
+    <span>Despachos registrados</span><strong>{{ store.history().length }}</strong
+    ><small>Disponibles en el histórico</small>
+  </div>
+</section>
+<p class="feedback" role="status">{{ message() }}</p>
+<section id="opportunity-list" aria-labelledby="list-title">
+  <div class="section-heading">
+    <h2 id="list-title">
+      {{
+        view === 'opportunities'
+          ? 'Pedidos para revisar'
+          : view === 'orders'
+            ? 'Pendientes de despacho'
+            : 'Despachos anteriores'
+      }}
+    </h2>
+    <span>{{ items().length }} pedidos</span>
+  </div>
+  <div class="order-grid">
+    @for (order of items(); track order.id) {
+      <article class="order-card">
+        <div class="card-top">
+          <span class="order-origin">PEDIDO DE PRUEBA</span
+          ><span class="badge" [class.offered]="view === 'opportunities'">{{
+            store.label(order)
+          }}</span>
+        </div>
+        <div class="order-heading">
+          <h3>{{ order.number }}</h3>
+          <span>{{ order.city }}</span>
+        </div>
+        @if (view === 'opportunities') {
+          <p class="deadline">
+            <span aria-hidden="true">◷</span> Tiempo para aceptar
+            <strong>{{ store.countdown(order) }}</strong>
+          </p>
+        }
+        <ul class="line-list">
+          @for (line of order.lines; track line.sku) {
+            <li>
+              <span
+                >{{ line.name }}<small>{{ line.sku }}</small></span
+              ><strong>×{{ line.quantity }}</strong>
+            </li>
+          }
+        </ul>
+        <div class="order-total">
+          <span>Total del pedido</span
+          ><strong>{{
+            order.totalCop | currency: 'COP' : 'symbol-narrow' : '1.0-0' : 'es-CO'
+          }}</strong>
+        </div>
+        @if (view === 'opportunities') {
+          @if (selectedId() === order.id) {
+            <div class="confirm-box">
+              <p>¿Revisaste tu inventario y puedes despachar todas las referencias y cantidades?</p>
+              <button
+                class="primary-button"
+                (click)="accept(order.id)"
+                [disabled]="store.acceptingId() !== null"
+              >
+                {{
+                  store.acceptingId() === order.id
+                    ? 'Confirmando…'
+                    : 'Confirmar disponibilidad y aceptar'
+                }}</button
+              ><button class="secondary-button" (click)="selectedId.set(null)">Volver</button>
+            </div>
+          } @else {
+            <button
+              class="primary-button full-width"
+              (click)="selectedId.set(order.id)"
+              [disabled]="store.acceptingId() !== null"
+            >
+              Revisar y aceptar <span aria-hidden="true">→</span>
+            </button>
+          }
+        } @else if (view === 'orders') {
+          <a class="primary-button full-width" [routerLink]="['/seller/orders', order.id]"
+            >Gestionar despacho <span aria-hidden="true">→</span></a
+          >
+          @if (order.shipmentStatus === 'draft') {
+            <p class="card-note">Borrador de despacho guardado.</p>
+          }
+        } @else {
+          <p class="card-note">
+            Guía: {{ order.tracking ?? 'Sin registrar' }} · Entrega final sin confirmar.
+          </p>
+          <a class="text-link" [routerLink]="['/seller/orders', order.id]"
+            >Ver relación y evidencias →</a
+          >
+        }
+      </article>
+    } @empty {
+      <div class="empty-state">
+        <h3>
+          {{
+            view === 'opportunities' ? 'No tienes ofertas vigentes' : 'No hay pedidos en esta vista'
+          }}
+        </h3>
+        <p>
+          {{
+            view === 'opportunities'
+              ? 'Las nuevas oportunidades aparecerán aquí cuando estén disponibles para tu negocio.'
+              : 'Puedes consultar las oportunidades disponibles para aceptar nuevos pedidos.'
+          }}
+        </p>
+        <a routerLink="/seller/opportunities" class="text-link">Ir a oportunidades →</a>
+      </div>
+    }
+  </div>
+</section>

@@ -1,0 +1,60 @@
+<div class="page-heading"><div><p class="eyebrow">OPERACIÓN EKA</p><h1>Sellers mayoristas</h1>
+  <p class="subtitle">Asocia cada seller con el cliente al que EKA le vende.</p></div></div>
+@if (error()) { <p class="connection-message" role="alert">{{ error() }}</p> }
+@if (message()) { <p class="feedback" role="status">{{ message() }}</p> }
+@if (busy()) { <p role="status">Procesando…</p> }
+<div class="seller-layout">
+  <section class="seller-panel">
+    <h2>Crear seller</h2>
+    <p class="card-note">El NIT es obligatorio y debe coincidir con el registrado en Siesa. En este piloto utiliza datos ficticios.</p>
+    <form [formGroup]="creation" (ngSubmit)="create()">
+      <fieldset [disabled]="busy()">
+        <label for="seller-name">Nombre del mayorista</label><input id="seller-name" formControlName="name" maxlength="120" />
+        <label for="seller-nit">NIT del seller</label><input id="seller-nit" formControlName="customerNit" maxlength="30" autocomplete="off" />
+        @if (creation.invalid && creation.touched) { <p role="alert">Completa nombre y NIT sin espacios.</p> }
+        <button type="submit" class="primary-button">Crear seller</button>
+      </fieldset>
+    </form>
+  </section>
+  <section class="seller-panel">
+    <h2>Sellers registrados</h2>
+    <button class="secondary-button" (click)="refresh()" [disabled]="busy()">Actualizar lista</button>
+    <ul class="seller-list">
+      @for (seller of sellers(); track seller.id) {
+        <li><button type="button" class="seller-choice" [class.selected]="selected()?.id === seller.id" (click)="select(seller)" [disabled]="busy()">
+          <strong>{{ seller.name }}</strong><span>{{ seller.hasCustomerIdentity ? 'NIT asociado: ' + seller.maskedCustomerNit : 'NIT pendiente' }}</span>
+        </button></li>
+      }
+    </ul>
+  </section>
+</div>
+@if (selected(); as seller) {
+  <section class="seller-panel seller-detail">
+    <h2>{{ seller.name }}</h2>
+    @if (!seller.hasCustomerIdentity) {
+      <p>Este seller todavía no tiene asociado su cliente Siesa.</p>
+      <form [formGroup]="identity" (ngSubmit)="link()"><fieldset [disabled]="busy()">
+        <label for="existing-seller-nit">NIT para asociar</label><input id="existing-seller-nit" formControlName="customerNit" maxlength="30" autocomplete="off" />
+        @if (identity.invalid && identity.touched) { <p role="alert">Indica el NIT sin espacios.</p> }
+        <button class="primary-button" type="submit">Asociar NIT</button>
+      </fieldset></form>
+    } @else {
+      <p class="card-note">NIT asociado: {{ seller.maskedCustomerNit }}. La consulta usa el valor guardado para este seller.</p>
+      <form [formGroup]="query" (ngSubmit)="check()"><fieldset [disabled]="busy()">
+        <label for="history-item">ID del ítem Siesa</label><input id="history-item" type="number" formControlName="itemId" min="1" step="1" />
+        <button type="submit" class="primary-button" [disabled]="query.invalid">Consultar compras del ítem</button>
+      </fieldset></form>
+    }
+    @if (result(); as history) {
+      <div class="history-result" role="status">
+        <strong>{{ history.variants.length }} variantes encontradas</strong>
+        <p>Consulta de los últimos {{ history.scope.months }} meses, con un máximo de {{ history.scope.top }} variantes por ítem.
+          Una variante ausente no demuestra que el seller nunca la haya comprado. Esta consulta no modifica sus candidaturas.</p>
+        @if (history.limitReached) { <p>Se alcanzó el límite de resultados.</p> }
+        <ul>@for (variant of history.variants; track $index) {
+          <li>Ítem {{ variant.itemId }} · Extensión 1: {{ variant.extension1Code || 'Sin extensión' }} · Extensión 2: {{ variant.extension2Code || 'Sin extensión' }}</li>
+        }</ul>
+      </div>
+    }
+  </section>
+}

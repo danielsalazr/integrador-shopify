@@ -1,0 +1,61 @@
+{
+  "Pedidos": [
+    {
+      "f430_id_tipo_docto": "PC",
+      "f430_id_fecha": "20261112",
+      "f430_ind_backorder": "2",
+      "f430_id_tercero_fact": "CLIENTE-DEMO",
+      "f430_id_sucursal_fact": "100",
+      "f430_id_tercero_rem": "CLIENTE-DEMO",
+      "f430_id_sucursal_rem": "100",
+      "f430_fecha_entrega": "20261112",
+      "f430_num_dias_entrega": "1",
+      "f430_num_docto_referencia": "992",
+      "f430_referencia": "QA-FICTICIO-01",
+      "f430_id_cargue": "",
+      "f430_id_cond_pago": "01C",
+      "f430_notas": "Prueba ficticia de pedido",
+      "f430_id_punto_envio": "001",
+      "f430_id_tercero_vendedor": ""
+    }
+  ],
+  "Movto Pedidos comercial": [
+    {
+      "f431_id_tipo_docto": "PC",
+      "f431_nro_registro": "0",
+      "f431_id_item": "38321",
+      "f431_referencia_item": "SEP POLIESTER 6 AUTO",
+      "f431_codigo_barras": "",
+      "f431_id_ext1_detalle": "012",
+      "f431_id_ext2_detalle": "00001",
+      "f431_id_bodega": "001",
+      "f431_fecha_entrega": "20261112",
+      "f431_num_dias_entrega": "1",
+      "f431_id_lista_precio": "",
+      "f431_id_unidad_medida": "UND",
+      "f431_cant_pedida_base": "000000000000500.0000",
+      "f431_cant2_pedida": "000000000000000.0000",
+      "f431_precio_unitario": "000000000002200.0000",
+      "f431_notas": "Prueba ficticia de linea",
+      "f431_detalle": "",
+      "f431_ind_backorder": "5"
+    }
+  ],
+  "Descuentos": [
+    {
+      "f430_id_tipo_docto": "PC",
+      "f431_nro_registro": "0",
+      "f432_orden": "1",
+      "f432_ind_tipo_dscto": "1",
+      "f432_tasa": "12.0000",
+      "f432_vlr_uni": "0.0000"
+    }
+  ],
+  "Impuestos": [
+    {
+      "F430_ID_TIPO_DOCTO": "PC",
+      "F431_NRO_REGISTRO": "0",
+      "F433_TASA": "19.0000"
+    }
+  ]
+}

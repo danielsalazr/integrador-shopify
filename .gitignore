@@ -1,0 +1,25 @@
+# Dependencias y resultados locales
+node_modules/
+dist/
+.angular/
+coverage/
+playwright-report/
+test-results/
+apps/portal/artifacts/
+apps/api/artifacts/
+*.log
+tools/siesa-query-lab/.venv/
+tools/siesa-query-lab/.private/
+__pycache__/
+
+# Credenciales, exportaciones operativas y PII
+.env
+.env.*
+!.env.example
+*.postman_environment.json
+*.postman_collection.json
+.local-accounts.json
+
+# Editor / sistema
+.DS_Store
+Thumbs.db

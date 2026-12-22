@@ -1,0 +1,125 @@
+.login-layout {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.login-story {
+  background: var(--eka-blue);
+  color: white;
+  padding: 56px clamp(28px, 6vw, 92px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.login-story img {
+  object-fit: contain;
+}
+.login-story .eyebrow {
+  color: var(--eka-cyan);
+  margin: 0;
+}
+.login-story > div {
+  margin: auto 0;
+  padding: 80px 0;
+}
+.login-story h1 {
+  font-size: clamp(2rem, 3.3vw, 3.3rem);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+.login-story p {
+  line-height: 1.8;
+  color: #d2e7f7;
+  max-width: 420px;
+}
+.login-story small {
+  color: #c4dfef;
+  font-size: 0.72rem;
+}
+.login-panel {
+  display: grid;
+  place-items: center;
+  padding: 44px 28px;
+  background: white;
+}
+.login-form {
+  max-width: 370px;
+  width: 100%;
+}
+.login-form h2 {
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+.login-form form {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+}
+.login-form label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+.login-form input {
+  font: inherit;
+  color: var(--eka-ink);
+  border: 1px solid #bfcfdc;
+  border-radius: 7px;
+  padding: 14px;
+  margin-bottom: 22px;
+  width: 100%;
+  background: white;
+}
+.login-form input:focus-visible {
+  outline: 3px solid var(--eka-cyan);
+  outline-offset: 2px;
+}
+.login-form button {
+  margin-top: 8px;
+}
+.login-help {
+  font-size: 0.8rem;
+  color: var(--eka-muted);
+  line-height: 1.6;
+  margin-top: 26px;
+}
+.field-error {
+  font-size: 0.82rem;
+  color: #a12434;
+  line-height: 1.6;
+}
+.pilot-note {
+  display: inline-block;
+  margin-top: 16px;
+  border-radius: 5px;
+  background: var(--eka-blue-soft);
+  padding: 9px 12px;
+  color: var(--eka-blue);
+  font-size: 0.7rem;
+}
+@media (max-width: 760px) {
+  .login-layout {
+    grid-template-columns: 1fr;
+  }
+  .login-story {
+    padding: 28px;
+    gap: 8px;
+  }
+  .login-story img {
+    width: 120px;
+    height: auto;
+  }
+  .login-story > div {
+    padding: 22px 0 0;
+  }
+  .login-story h1 {
+    font-size: 1.8rem;
+  }
+  .login-story p,
+  .login-story small {
+    display: none;
+  }
+  .login-panel {
+    padding: 36px 26px;
+  }
+}

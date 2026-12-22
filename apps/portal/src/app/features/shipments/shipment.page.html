@@ -1,0 +1,204 @@
+<a
+  class="text-link"
+  [routerLink]="auth.user()?.role === 'operations' ? '/operations/orders' : '/seller/orders'"
+  >← Volver a pedidos</a
+>
+<div class="page-heading shipment-heading">
+  <div>
+    <p class="eyebrow">GESTIÓN DEL DESPACHO</p>
+    <h1>{{ detail()?.order?.number ?? 'Detalle del pedido' }}</h1>
+    <p class="subtitle">
+      {{
+        detail()?.canEdit
+          ? 'Registra lo despachado y comparte sus evidencias con el equipo de operación.'
+          : 'Consulta la relación y las evidencias del despacho.'
+      }}
+    </p>
+  </div>
+  @if (detail(); as data) {
+    <span class="tag">{{
+      data.shipment.status === 'confirmed'
+        ? 'Despachado'
+        : data.shipment.status === 'draft'
+          ? 'Borrador'
+          : 'Sin registro'
+    }}</span>
+  }
+</div>
+@if (error()) {
+  <div class="connection-message" role="alert">
+    {{ error() }}
+    <button class="secondary-button" (click)="load()" [disabled]="busy()">Consultar estado</button>
+  </div>
+}
+@if (message()) {
+  <p class="feedback shipment-feedback" role="status">{{ message() }}</p>
+}
+@if (busy()) {
+  <p class="loading-message" role="status">Procesando despacho…</p>
+}
+@if (detail(); as data) {
+  @if (missingEvidence().length) {
+    <div class="shipment-warning" role="alert">
+      <strong>Información del despacho incompleta</strong>
+      <p>Falta adjuntar: {{ missingEvidence().join(', ') }}. Confirmar sin la información completa
+        puede generar consecuencias en la gestión y validación del despacho.
+        Se solicita adjuntar la información completa actualizando este registro.</p>
+    </div>
+  }
+  <div class="shipment-layout">
+    <section class="shipment-panel">
+      <h2>Información del envío</h2>
+      <p class="card-note">{{ data.order.city }} · {{ data.order.sellerName ?? 'Equipo EKA' }}</p>
+      @if (data.canEdit) {
+        <p class="card-note">
+          Puedes guardar información incompleta y completarla después de confirmar el despacho.
+        </p>
+      }
+      <form [formGroup]="form" (ngSubmit)="save()">
+        <fieldset [disabled]="busy() || !data.canEdit">
+          <label for="carrier">Transportista {{ data.requirements.carrier ? '*' : '' }}</label
+          ><input id="carrier" formControlName="carrier" maxlength="80" autocomplete="off" />
+          <label for="tracking"
+            >Número de guía {{ data.requirements.trackingNumber ? '*' : '' }}</label
+          ><input
+            id="tracking"
+            formControlName="trackingNumber"
+            maxlength="100"
+            autocomplete="off"
+          />
+          <h3>Relación de lo despachado</h3>
+          @if (data.canEdit) {
+            <p class="card-note">
+              Las cantidades deben estar completas al confirmar y no se pueden modificar después.
+            </p>
+          }
+          <div formArrayName="quantities">
+            @for (line of data.lines; track line.id; let i = $index) {
+              <div class="shipment-line">
+                <label [for]="'quantity-' + line.id"
+                  >{{ line.name }}<small>{{ line.sku }} · Pedido: {{ line.quantity }}</small></label
+                ><input
+                  [id]="'quantity-' + line.id"
+                  type="number"
+                  min="0"
+                  [max]="line.quantity"
+                  step="1"
+                  [formControlName]="i"
+                  [attr.readonly]="data.shipment.status === 'confirmed' ? true : null"
+                  [attr.aria-label]="'Cantidad despachada de ' + line.sku"
+                />
+              </div>
+            }
+          </div>
+          <label for="shipment-notes">Observaciones</label
+          ><textarea
+            id="shipment-notes"
+            formControlName="notes"
+            rows="3"
+            maxlength="1000"
+          ></textarea>
+          @if (data.canEdit) {
+            <button class="primary-button" type="submit" [disabled]="busy()">
+              {{ data.shipment.status === 'confirmed' ? 'Actualizar información' : 'Guardar borrador' }}
+            </button>
+          }
+        </fieldset>
+      </form>
+      @if (data.shipment.confirmedAt) {
+        <p class="card-note">
+          Despacho registrado: {{ data.shipment.confirmedAt | date: 'medium' : '-0500' : 'es-CO' }}.
+        </p>
+      }
+    </section>
+    <div>
+      <section class="shipment-panel">
+        <h2>Fotografía del despacho</h2>
+        <p class="card-note">
+          {{
+            data.requirements.photo
+              ? 'Requerida para confirmar.'
+              : 'Puedes adjuntarla como evidencia.'
+          }}
+          JPG, PNG o WebP · Máximo 5 MB.
+        </p>
+        @if (data.shipment.photoUrl) {
+          <img
+            class="shipment-photo"
+            [src]="data.shipment.photoUrl"
+            alt="Fotografía del despacho de este pedido"
+          />
+        } @else {
+          <div class="photo-empty">Sin fotografía registrada</div>
+        }
+        @if (data.canEdit) {
+          <label for="shipment-photo" class="photo-label">Seleccionar fotografía</label
+          ><input
+            id="shipment-photo"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            (change)="selectFile($event)"
+            [disabled]="busy() || data.shipment.version === 0"
+          />
+          @if (fileName()) {
+            <p class="card-note">{{ fileName() }}</p>
+          }
+          <button
+            type="button"
+            class="secondary-button"
+            (click)="upload()"
+            [disabled]="busy() || !fileName() || data.shipment.version === 0"
+          >
+            Subir fotografía
+          </button>
+          @if (data.shipment.version === 0) {
+            <p class="card-note">Guarda primero el borrador para adjuntar la fotografía.</p>
+          }
+        }
+      </section>
+      <section class="info-panel">
+        <strong>Despacho y entrega son estados distintos</strong>
+        <p>
+          La guía y la fotografía registran la salida de la mercancía. No confirman su recepción por
+          el comprador.
+        </p>
+      </section>
+      @if (data.canEdit && data.shipment.status !== 'confirmed') {
+        <section class="shipment-panel confirm-panel">
+          <h2>Confirmar despacho</h2>
+          <p class="card-note">
+            Revisa las cantidades antes de confirmar: quedarán fijas. Podrás actualizar después
+            la información del envío y la fotografía.
+          </p>
+          @if (confirming()) {
+            <p>Declaro que se despacharon todas las referencias y cantidades de este pedido.</p>
+            @if (missingEvidence().length) {
+              <p class="shipment-warning">Confirmaré con información pendiente, lo que puede generar
+                consecuencias en la gestión y validación del despacho. Debo completar la información
+                actualizando este registro.</p>
+            }
+            <button class="primary-button" type="button" (click)="confirm()" [disabled]="busy()">
+              Registrar despacho completo</button
+            ><button
+              class="secondary-button"
+              type="button"
+              (click)="confirming.set(false)"
+              [disabled]="busy()"
+            >
+              Volver
+            </button>
+          } @else {
+            <button
+              class="primary-button"
+              type="button"
+              (click)="confirming.set(true)"
+              [disabled]="busy() || data.shipment.version === 0"
+            >
+              Confirmar despacho
+            </button>
+          }
+        </section>
+      }
+    </div>
+  </div>
+}

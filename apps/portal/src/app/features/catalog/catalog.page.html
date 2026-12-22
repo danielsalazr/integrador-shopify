@@ -1,0 +1,38 @@
+<div class="page-heading"><div><p class="eyebrow">OPERACIÓN EKA</p><h1>Catálogo Shopify</h1><p class="subtitle">Carga ítems Siesa de forma unitaria o masiva, con sus extensiones como variantes.</p></div></div>
+<p class="notice">Primera fase: productos en borrador. Revisa lista de precios, unidad e impuestos. La carga no publica en el canal web ni envía existencias.</p>
+@if (error()) { <p class="connection-message" role="alert">{{ error() }}</p> }
+@if (message()) { <p class="feedback" role="status">{{ message() }}</p> }
+@if (busy()) { <p role="status">Procesando solicitud…</p> }
+<div class="catalog-grid">
+  <section class="panel"><h2>Tienda de destino</h2><p>{{ overview().domain || 'Dominio pendiente de configurar' }}</p><p class="card-note">API {{ overview().apiVersion }} · {{ overview().configured ? 'Credenciales configuradas' : 'Configuración privada pendiente' }}</p>
+    <button class="secondary-button" (click)="inspect()" [disabled]="busy() || !overview().configured">Comprobar conexión</button>
+    @if (connection(); as shop) { <p>{{ shop.name }} · {{ shop.currency }} · {{ shop.development ? 'Tienda de desarrollo verificada' : 'La tienda no está identificada como desarrollo' }}</p><p class="card-note">Productos: {{ shop.canWrite ? 'Permiso de escritura disponible' : 'Sin permiso de escritura' }}</p> }
+  </section>
+  <section class="panel"><h2>Consultar ítems de Siesa</h2><form [formGroup]="form" (ngSubmit)="preview()"><fieldset [disabled]="busy()">
+    <label for="catalog-mode">Modalidad de carga</label><select id="catalog-mode" formControlName="mode"><option value="single">Unitaria</option><option value="bulk">Masiva (hasta 20 ítems)</option></select>
+    <label for="catalog-operation">Operación</label><select id="catalog-operation" formControlName="operation"><option value="create">Crear borradores nuevos</option><option value="identity_upgrade">Actualizar SKU y colores de productos vinculados</option></select>
+    <label for="catalog-items">IDs de ítems Siesa</label><textarea id="catalog-items" formControlName="itemIds" rows="3" placeholder="Un ID, o varios separados por coma en carga masiva"></textarea>
+    <label for="catalog-list">Lista de precios Siesa</label><input id="catalog-list" formControlName="priceList" readonly /><p class="card-note">Trabajamos por ahora con la lista 001. Cada código de color conserva sus cinco caracteres.</p>
+    <p class="card-note">Se consulta el ítem completo. El piloto valida hasta 250 variantes por producto.</p>
+    <button class="primary-button" type="submit" [disabled]="form.invalid">Preparar vista previa</button>
+  </fieldset></form></section>
+</div>
+@if (batch(); as value) {
+  <section class="panel result"><h2>Vista previa y resultados del lote</h2><p class="card-note">{{ value.domain || 'Tienda sin configurar: genera otra vista previa tras configurar el dominio' }} · Lista {{ value.priceList }} · {{ value.createdAt | date:'medium':'-0500':'es-CO' }}</p>
+    <button class="secondary-button" (click)="open(value.id)" [disabled]="busy()">Consultar lote</button>
+    @for (entry of value.entries; track entry.id) {
+      <article class="catalog-entry"><div class="entry-heading"><label class="selection"><input type="checkbox" [checked]="selection().includes(entry.id)" [disabled]="busy() || entry.state !== 'preview'" (change)="toggle(entry.id, $any($event.target).checked)" [attr.aria-label]="'Seleccionar ítem ' + entry.itemId" />Ítem {{ entry.itemId }}</label><span class="tag">{{ status(entry.state) }}</span></div>
+        @if (entry.plan; as plan) { <h3>{{ plan.title }}</h3><p>{{ plan.variants.length }} variantes · Unidad {{ plan.unitCode }} · Borrador</p><p class="card-note">Datos consultados: {{ plan.capturedAt | date:'medium':'-0500':'es-CO' }}</p>
+          <p class="card-note">{{ entry.operation === 'identity_upgrade' ? 'Actualización de identidad: conserva IDs y precios.' : 'Creación de producto' }}</p>
+          <details><summary>Revisar variantes y precios</summary><div class="table-wrap"><table><thead><tr><th>SKU = código de barras</th><th>Ext. 1</th><th>Código color</th><th>Nombre color</th><th>Precio en COP</th></tr></thead><tbody>@for (variant of plan.variants; track variant.sku) { <tr><td>{{ variant.sku }}</td><td>{{ variant.extension1Code || '∅' }}</td><td>{{ variant.extension2Code || '∅' }}</td><td>{{ variant.colorName || 'Sin nombre' }}</td><td>{{ variant.price }}</td></tr> }</tbody></table></div></details>
+        }
+        @if (entry.message) { <p>{{ entry.message }}</p> }
+        @if (adminLink(entry); as link) { <a class="text-link" [href]="link" target="_blank" rel="noopener noreferrer">Ver producto en Shopify</a> }
+        @if (entry.state === 'uncertain') { <button class="secondary-button" (click)="reconcile(entry.id)" [disabled]="busy()">Conciliar con Shopify</button> }
+      </article>
+    }
+    @if (confirming()) { <div class="notice"><p>Se procesarán {{ selection().length }} ítems en {{ value.domain }} según la operación indicada. La actualización de SKU y colores requiere productos vinculados y conserva sus IDs, precios y estado.</p><button class="primary-button" (click)="execute()" [disabled]="busy()">Confirmar carga de borradores</button><button class="secondary-button" (click)="confirming.set(false)" [disabled]="busy()">Volver</button></div> }
+    @else { <button class="primary-button" (click)="confirming.set(true)" [disabled]="busy() || !selection().length || !overview().configured || !value.domain || (connection() !== null && !connection()!.development)">Cargar seleccionados ({{ selection().length }})</button> }
+  </section>
+}
+<section class="panel result"><h2>Lotes recientes</h2><button class="secondary-button" (click)="refresh()" [disabled]="busy()">Actualizar lista</button><ul>@for (value of overview().batches; track value.id) { <li><button class="text-link" (click)="open(value.id)" [disabled]="busy()">{{ value.createdAt | date:'medium':'-0500':'es-CO' }} · Lista {{ value.priceList }} · {{ value.domain || 'Sin tienda' }}</button></li> }</ul></section>

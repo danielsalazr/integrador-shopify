@@ -1,0 +1,130 @@
+{
+  "Inicial": [
+    {
+      "F_CIA": "1"
+    }
+  ],
+  "Pedidos": [
+    {
+      "F_CIA": "1",
+      "F_LIQUIDA_IMPUESTO": "0",
+      "F_CONSEC_AUTO_REG": "1",
+      "F_IND_CONTACTO": "1",
+      "f430_id_co": "001",
+      "f430_id_tipo_docto": "PC",
+      "f430_consec_docto": "0",
+      "f430_id_fecha": "20261112",
+      "f430_id_clase_docto": "502",
+      "f430_ind_estado": "2",
+      "f430_ind_backorder": "2",
+      "f430_id_tercero_fact": "CLIENTE-FICTICIO",
+      "f430_id_sucursal_fact": "100",
+      "f430_id_tercero_rem": "CLIENTE-FICTICIO",
+      "f430_id_sucursal_rem": "100",
+      "f430_id_tipo_cli_fact": "1305",
+      "f430_id_co_fact": "001",
+      "f430_fecha_entrega": "20261112",
+      "f430_num_dias_entrega": "1",
+      "f430_num_docto_referencia": "992",
+      "f430_referencia": "QA-FICTICIO-01",
+      "f430_id_cargue": null,
+      "f430_id_moneda_docto": "COP",
+      "f430_id_moneda_conv": "COP",
+      "f430_tasa_conv": 1,
+      "f430_id_moneda_local": "COP",
+      "f430_tasa_local": 1,
+      "f430_id_cond_pago": "01C",
+      "f430_ind_impresion": "0",
+      "f430_notas": "Prueba ficticia",
+      "f430_id_cli_contado": "",
+      "f430_id_punto_envio": "001",
+      "f430_id_tercero_vendedor": "",
+      "f419_contacto": "",
+      "f419_direccion1": "",
+      "f419_direccion2": "",
+      "f419_direccion3": "",
+      "f419_id_pais": "",
+      "f419_id_depto": "",
+      "f419_id_ciudad": "",
+      "f419_id_barrio": "",
+      "f419_telefono": "",
+      "f419_fax": "",
+      "f419_cod_postal": "",
+      "f419_email": "",
+      "f419_ind_descuento": "1"
+    }
+  ],
+  "Movto Pedidos comercial": [
+    {
+      "F_CIA": "1",
+      "f431_id_co": "001",
+      "f431_id_tipo_docto": "PC",
+      "f431_consec_docto": "0",
+      "f431_nro_registro": "0",
+      "f431_id_item": "38321",
+      "f431_referencia_item": "SEP POLIESTER 6 AUTO",
+      "f431_codigo_barras": "",
+      "f431_id_ext1_detalle": "012",
+      "f431_id_ext2_detalle": "00001",
+      "f431_id_bodega": "001",
+      "f431_id_concepto": "501",
+      "f431_id_motivo": "01",
+      "f431_ind_obsequio": "0",
+      "f431_id_co_movto": "001",
+      "f431_id_un_movto": "02",
+      "f431_id_ccosto_movto": "",
+      "f431_id_proyecto": "",
+      "f431_fecha_entrega": "20261112",
+      "f431_num_dias_entrega": "1",
+      "f431_id_lista_precio": "",
+      "f431_id_unidad_medida": "UND",
+      "f431_cant_pedida_base": "000000000000500.0000",
+      "f431_cant2_pedida": "000000000000000.0000",
+      "f431_precio_unitario": "000000000002200.0000",
+      "f431_ind_impto_asumido": "0",
+      "f431_notas": "Prueba integrador Shopify item 38321",
+      "f431_detalle": "",
+      "f431_ind_backorder": "5",
+      "f431_ind_precio": "0",
+      "f431_id_punto_envio": ""
+    }
+  ],
+  "Descuentos": [
+    {
+      "F_CIA": "1",
+      "f430_id_co": "001",
+      "f430_id_tipo_docto": "PC",
+      "f430_consec_docto": "0",
+      "f431_nro_registro": "0",
+      "f432_orden": "1",
+      "f432_ind_tipo_dscto": "1",
+      "f432_tasa": "12.0000",
+      "f432_vlr_uni": "0.0000"
+    }
+  ],
+  "Impuestos": [
+    {
+      "F_CIA": "1",
+      "F430_ID_CO": "001",
+      "F430_ID_TIPO_DOCTO": "PC",
+      "F430_CONSEC_DOCTO": "0",
+      "F431_NRO_REGISTRO": "0",
+      "F433_ID_LLAVE_IMPUESTO": "0001",
+      "F433_PORCENTAJE_BASE": "100.0000",
+      "F433_TASA": "19.0000",
+      "F433_VLR_UNI": "0.0000",
+      "F433_IND_DESCONTABLE": "0",
+      "F433_IND_ACCION": "1",
+      "F433_IND_CALCULO": "1",
+      "F433_ID_LLAVE_IMPUESTO_DESC": "",
+      "F433_PORCENTAJE_BASE_DESC": "0.0000",
+      "F433_TASA_DESC": "0.0000",
+      "F433_PORC_IMP_VALOR_DESC": "0.0000"
+    }
+  ],
+  "Final": [
+    {
+      "F_CIA": "1"
+    }
+  ]
+}

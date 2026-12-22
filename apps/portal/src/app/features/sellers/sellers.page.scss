@@ -1,0 +1,14 @@
+:host { display: block; }
+.seller-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+.seller-panel { background: white; border: 1px solid #d9e4ec; padding: 24px; border-radius: 16px; min-width: 0; }
+.seller-detail { margin-top: 24px; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+label { display: block; margin: 16px 0 8px; font-weight: 600; }
+input { width: 100%; box-sizing: border-box; padding: 12px; border: 1px solid #b8cbd9; border-radius: 6px; font: inherit; }
+form button { margin-top: 20px; }
+.seller-list { list-style: none; padding: 0; max-height: 400px; overflow-y: auto; }
+.seller-choice { display: flex; flex-direction: column; gap: 8px; text-align: left; width: 100%; background: white; color: #004a8e; border: 1px solid #d9e4ec; border-radius: 8px; margin-top: 10px; padding: 14px; cursor: pointer; font: inherit; overflow-wrap: anywhere; }
+.seller-choice.selected { border-color: #004a8e; background: #edf6fa; }
+.seller-choice span { color: #526a7e; font-size: 13px; }
+.history-result { margin-top: 20px; padding: 16px; background: #fff4d6; color: #684600; border-radius: 8px; overflow-wrap: anywhere; }
+@media (max-width: 760px) { .seller-layout { grid-template-columns: 1fr; } .seller-panel { padding: 16px; } }
